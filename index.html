@@ -48,7 +48,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .pf{border:0.5px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
 .pf-bar{background:#1e1e2e;padding:8px 14px;display:flex;align-items:center;gap:5px}
 .pf-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15)}
-.pf-title{font-size:11px;color:rgba(255,255,255,0.4);margin-left:8px}
+.pf-title{font-size:11px;color:rgba(255,255,255,0.4);margin-left:8px;flex:1;min-width:0}
 .pf-body{display:grid;grid-template-columns:148px 1fr 1fr 1fr;background:var(--bg-sec)}
 .pf-sb{border-right:0.5px solid var(--border);background:var(--bg);padding:8px 0}
 .pf-si{padding:6px 12px;font-size:11px;color:var(--text-sec);display:flex;align-items:center;gap:7px;cursor:default}
@@ -191,12 +191,26 @@ h1 em{font-style:normal;color:var(--accent)}
 .nt-field label{font-size:8px;color:var(--text-ter);display:block;text-transform:uppercase;letter-spacing:.04em}
 .nt-field .v{font-size:10px;font-weight:500}
 
-/* bot paso 2 */
-.bot-conv{padding:10px;display:flex;flex-direction:column;gap:6px}
-.bot-header{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-.bot-dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
-.bot-name{font-size:10px;font-weight:600}
-.bot-status{font-size:9px;color:var(--text-sec)}
+/* routing paso 2 */
+.routing-feature{padding:10px;display:flex;flex-direction:column;gap:8px}
+.routing-header{font-size:10px;font-weight:600;color:var(--text-sec);text-transform:uppercase;letter-spacing:.04em}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode-tab{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-md);padding:7px 8px;text-align:center;cursor:default}
+.mode-tab.act{border-color:var(--accent);background:var(--bg-info)}
+.mode-tab .mt-icon{font-size:14px;margin-bottom:2px}
+.mode-tab .mt-label{font-size:10px;font-weight:600;color:var(--text)}
+.mode-tab .mt-sub{font-size:8px;color:var(--text-ter);margin-top:1px}
+.mode-split{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode-panel{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-md);padding:8px;display:flex;flex-direction:column;gap:5px;min-height:130px}
+.mode-panel.highlight{border-color:var(--accent);background:var(--bg-info)}
+.mode-panel-h{font-size:9px;font-weight:600;color:var(--text-sec);display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.mode-panel-h .dot{width:6px;height:6px;border-radius:50%;background:#22c55e}
+.mode-panel-h .dot.human{background:var(--accent)}
+.mode-conv{display:flex;flex-direction:column;gap:4px;flex:1}
+.mode-badge{align-self:center;font-size:8px;font-weight:600;border-radius:99px;padding:2px 8px;margin-top:auto}
+.mode-badge.bot{background:var(--bg-success);color:var(--text-success)}
+.mode-badge.human{background:var(--bg-info);color:var(--text-info)}
+.routing-note{font-size:9px;color:var(--text-sec);text-align:center;background:var(--bg-purple);border-radius:var(--r-md);padding:5px 8px;color:var(--text-purple)}
 
 /* asignación paso 3 */
 .assign-view{padding:10px}
@@ -312,11 +326,20 @@ h1 em{font-style:normal;color:var(--accent)}
 .prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .footer-bar{display:flex;align-items:center;justify-content:space-between;margin-top:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:16px 20px}
 .scroll-hint{display:none}
+.mock-scroll{max-width:100%}
+.sec-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-md)}
+.sec-row .sec-icon{flex-shrink:0}
+.sec-row .sec-label{font-size:11px;font-weight:500;flex:1;min-width:0}
+.sec-row .sec-badge{font-size:9px;background:#dcfce7;color:#166534;border-radius:99px;padding:1px 7px;flex-shrink:0;white-space:nowrap}
+.bsp-header{display:flex;align-items:flex-start;gap:10px;background:#dcfce7;border-radius:var(--r-md);padding:10px 12px;margin-bottom:8px}
+.bsp-header .bsp-icon{font-size:22px;flex-shrink:0;line-height:1}
+.bsp-header .bsp-title{font-size:12px;font-weight:700;color:#166534}
+.bsp-header .bsp-sub{font-size:10px;color:#15803d}
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width:768px){
+@media (max-width:900px){
   .page{padding:16px 12px;gap:4px}
   .card{padding:18px 16px}
   .sl{font-size:9px}
@@ -335,17 +358,16 @@ h1 em{font-style:normal;color:var(--accent)}
   .h2{font-size:19px}
   .cta-h{font-size:22px}
 
-  /* Product frames — scroll horizontal */
+  /* Mockups — sin recorte, scroll donde haga falta */
   .scroll-hint{display:block;font-size:10px;color:var(--text-ter);text-align:center;margin-bottom:8px}
-  .pf{overflow:visible}
-  .pf-bar{border-radius:var(--r-lg) var(--r-lg) 0 0}
-  .pf-body{min-width:560px;border-radius:0 0 var(--r-lg) var(--r-lg)}
-  .pf-scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:0 0 var(--r-lg) var(--r-lg);margin:0 -2px}
-  .mini-bandeja{min-width:380px}
-  .fb-product{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .agent-view,.super-view,.admin-view{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .av-body{min-width:320px}
-  .sv-filters{flex-wrap:wrap}
+  .pf,.fb-product,.flow-product,.agent-view,.super-view,.admin-view{overflow:visible}
+  .mock-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .pf-bar,.av-topbar,.sv-topbar,.adv-topbar{border-radius:var(--r-lg) var(--r-lg) 0 0}
+  .pf-body{min-width:520px}
+  .pf-scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:0 0 var(--r-lg) var(--r-lg)}
+  .mini-bandeja{min-width:340px}
+  .av-body{min-width:300px}
+  .pf-title,.av-title,.sv-title,.adv-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 
   /* Grids → columna única */
   .prob-grid{grid-template-columns:1fr;gap:20px}
@@ -353,17 +375,19 @@ h1 em{font-style:normal;color:var(--accent)}
   .fb.full{grid-column:auto}
   .met-grid{grid-template-columns:1fr;gap:8px}
   .mf-top{grid-template-columns:repeat(3,1fr);gap:4px}
-  .mf-bar-label{width:52px;font-size:8px}
-  .mf-bar-val{width:26px;font-size:8px}
+  .mf-bar-row{flex-wrap:wrap;gap:4px}
+  .mf-bar-label{width:100%;text-align:left;font-size:8px}
+  .mf-bar-val{width:auto;margin-left:auto}
 
-  /* Ticket panel */
-  .ticket-panel-feature{grid-template-columns:1fr;min-height:auto}
+  /* Ticket panel — apilar siempre en móvil/tablet */
+  .ticket-panel-feature{grid-template-columns:1fr !important;min-height:auto;min-width:0 !important}
   .tp-chat{border-right:none;border-bottom:0.5px solid var(--border);min-height:120px}
   .tp-panel{padding:10px}
 
-  /* Distribución */
+  /* Distribución y SLA */
   .dist-row{flex-direction:column}
   .sla-count-row{flex-direction:column}
+  .sla-badge-big{font-size:10px;flex-wrap:wrap}
 
   /* Flow */
   .flow-item,.flow-item.alt,.flow-item.flow-alt{
@@ -371,28 +395,43 @@ h1 em{font-style:normal;color:var(--accent)}
     gap:12px;padding:14px
   }
   .flow-item .flow-product,.flow-item.alt .flow-product,.flow-item.flow-alt .flow-product{
-    grid-column:1/-1;order:3
+    grid-column:1/-1;order:3;min-width:0
   }
   .flow-item .flow-num-big,.flow-item.alt .flow-num-big,.flow-item.flow-alt .flow-num-big{
     grid-column:1;grid-row:1;order:1
   }
   .flow-item .flow-copy,.flow-item.alt .flow-copy,.flow-item.flow-alt .flow-copy{
-    grid-column:2;grid-row:1;order:2
+    grid-column:2;grid-row:1;order:2;min-width:0
   }
+  .flow-copy h3{word-break:break-word}
   .nt-fields{grid-template-columns:1fr}
   .close-stats{grid-template-columns:1fr 1fr}
+  .mode-split{grid-template-columns:1fr}
+  .mode-tabs{grid-template-columns:1fr 1fr}
+  .assign-header{flex-wrap:wrap}
+  .aa-row{flex-wrap:wrap;gap:4px 8px}
+  .aa-load{flex:1 1 100%;padding-left:32px}
+  .aa-arrow{margin-left:auto}
 
   /* Roles */
   .role-row,.role-row.agent-layout,.role-row.super-layout,.role-row.admin-layout{
     grid-template-columns:1fr !important;gap:16px;padding:16px
   }
   .role-row.super-layout .super-view{order:-1}
+  .sv-filters{flex-wrap:wrap}
+  .sv-stats{grid-template-columns:1fr 1fr}
+  .sv-status-cards{grid-template-columns:1fr}
+
+  /* Feature rows */
+  .sec-row{flex-wrap:wrap}
+  .sec-row .sec-label{flex:1 1 140px}
+  .bsp-header{flex-wrap:wrap}
 
   /* Footer */
   .footer-bar{flex-direction:column;gap:8px;text-align:center;padding:14px 16px}
 
   /* Misc */
-  .ann{font-size:10px;flex-wrap:wrap}
+  .ann{font-size:10px;flex-wrap:wrap;max-width:100%}
   .cta-block{padding:28px 12px}
   .cta-sub{padding:0 8px}
   .logos-row{gap:5px}
@@ -401,16 +440,18 @@ h1 em{font-style:normal;color:var(--accent)}
   .cchip{font-size:11px;padding:4px 10px}
   .int-row{gap:5px}
   .ichip{font-size:11px;padding:6px 10px}
+  .card.sec[style*="padding"]{padding:14px 16px !important}
 }
 
-@media (max-width:400px){
+@media (max-width:480px){
   h1{font-size:22px}
   .hero-sub{font-size:13px}
   .met-n{font-size:22px}
   .mf-n{font-size:15px}
-  .sv-stats{grid-template-columns:1fr}
-  .sv-status-cards{grid-template-columns:1fr}
   .mf-top{grid-template-columns:1fr}
+  .sv-stats{grid-template-columns:1fr}
+  .close-stats{grid-template-columns:1fr}
+  .mode-tabs{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -527,6 +568,8 @@ h1 em{font-style:normal;color:var(--accent)}
     <div class="fb">
       <div class="fb-copy"><h3>Bandeja omnicanal unificada</h3><p>Todos tus canales en una sola vista. Nada se pierde. Ningún cliente sin responder.</p></div>
       <div class="fb-product">
+        <p class="scroll-hint" style="margin:8px 8px 4px">← Desliza para ver la bandeja →</p>
+        <div class="mock-scroll">
         <div class="mini-bandeja">
           <div class="mini-sb">
             <div class="mini-si act">📥 Sin asignar</div>
@@ -544,6 +587,7 @@ h1 em{font-style:normal;color:var(--accent)}
             <div class="tk" style="margin-bottom:5px"><div class="tk-top"><div class="av av-p" style="width:18px;height:18px;font-size:8px">AM</div><span class="tk-name" style="font-size:10px">Andrea M.</span><span class="ch ch-ig" style="font-size:8px">IG</span></div><div class="tk-prev" style="font-size:9px">Código no funciona</div><div class="tk-ft"><span class="sla-x" style="font-size:8px">Vencido</span></div></div>
             <div class="tk"><div class="tk-top"><div class="av av-t" style="width:18px;height:18px;font-size:8px">RS</div><span class="tk-name" style="font-size:10px">Rodrigo S.</span><span class="ch ch-fb" style="font-size:8px">FB</span></div><div class="tk-prev" style="font-size:9px">¿Sucursal en Valpo?</div><div class="tk-ft"><span class="sla-ok" style="font-size:8px">A tiempo</span></div></div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -651,10 +695,10 @@ h1 em{font-style:normal;color:var(--accent)}
       <div class="fb-copy"><h3>Seguridad enterprise</h3><p>Encriptación en tránsito y reposo, SSO, ofuscamiento de tarjetas de crédito, caducidad de sesión. Cumplimiento real, no promesas.</p></div>
       <div class="fb-product" style="padding:12px">
         <div style="display:flex;flex-direction:column;gap:6px">
-          <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-md)"><span>🔒</span><span style="font-size:11px;font-weight:500;flex:1">Encriptación TLS en tránsito</span><span style="font-size:9px;background:#dcfce7;color:#166534;border-radius:99px;padding:1px 7px">Activo</span></div>
-          <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-md)"><span>🛡️</span><span style="font-size:11px;font-weight:500;flex:1">SSO con Google Workspace</span><span style="font-size:9px;background:#dcfce7;color:#166534;border-radius:99px;padding:1px 7px">Activo</span></div>
-          <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-md)"><span>💳</span><span style="font-size:11px;font-weight:500;flex:1">Ofuscamiento tarjetas</span><span style="font-size:9px;background:#dcfce7;color:#166534;border-radius:99px;padding:1px 7px">Activo</span></div>
-          <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-md)"><span>⏱️</span><span style="font-size:11px;font-weight:500;flex:1">Sesión caduca tras inactividad</span><span style="font-size:9px;background:#dcfce7;color:#166534;border-radius:99px;padding:1px 7px">Activo</span></div>
+          <div class="sec-row"><span class="sec-icon">🔒</span><span class="sec-label">Encriptación TLS en tránsito</span><span class="sec-badge">Activo</span></div>
+          <div class="sec-row"><span class="sec-icon">🛡️</span><span class="sec-label">SSO con Google Workspace</span><span class="sec-badge">Activo</span></div>
+          <div class="sec-row"><span class="sec-icon">💳</span><span class="sec-label">Ofuscamiento tarjetas</span><span class="sec-badge">Activo</span></div>
+          <div class="sec-row"><span class="sec-icon">⏱️</span><span class="sec-label">Sesión caduca tras inactividad</span><span class="sec-badge">Activo</span></div>
         </div>
       </div>
     </div>
@@ -663,9 +707,9 @@ h1 em{font-style:normal;color:var(--accent)}
     <div class="fb">
       <div class="fb-copy"><h3>WhatsApp oficial con Meta</h3><p>Adereso es BSP certificado por Meta. Número verificado directamente — más confianza, más conversión, sin riesgo de suspensiones.</p></div>
       <div class="fb-product" style="padding:12px">
-        <div style="background:#dcfce7;border-radius:var(--r-md);padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px">
-          <span style="font-size:22px">✅</span>
-          <div><div style="font-size:12px;font-weight:700;color:#166534">WhatsApp Business Partner oficial</div><div style="font-size:10px;color:#15803d">Certificado por Meta · Acceso directo a la API</div></div>
+        <div class="bsp-header">
+          <span class="bsp-icon">✅</span>
+          <div><div class="bsp-title">WhatsApp Business Partner oficial</div><div class="bsp-sub">Certificado por Meta · Acceso directo a la API</div></div>
         </div>
         <div style="font-size:11px;color:var(--text-sec);display:flex;flex-direction:column;gap:4px">
           <div>✓ Múltiples agentes en el mismo número</div>
@@ -714,20 +758,51 @@ h1 em{font-style:normal;color:var(--accent)}
     <!-- Paso 2 -->
     <div class="flow-item flow-alt">
       <div class="flow-product">
-        <div class="bot-conv">
-          <div class="bot-header"><div class="bot-dot"></div><span class="bot-name">Bot IA</span><span class="bot-status">respondiendo...</span></div>
-          <div class="b-in">Hola, ¿cuándo llega mi pedido?</div>
-          <div style="align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:3px">
-            <div class="ia-label">🤖 IA</div>
-            <div class="b-ai">Tu pedido está en camino, llegará hoy. ¿Puedo ayudarte con algo más?</div>
+        <div class="routing-feature">
+          <div class="routing-header">Modo de atención · WhatsApp</div>
+          <div class="mode-tabs">
+            <div class="mode-tab act">
+              <div class="mt-icon">🤖</div>
+              <div class="mt-label">Bot primero</div>
+              <div class="mt-sub">IA resuelve o escala</div>
+            </div>
+            <div class="mode-tab">
+              <div class="mt-icon">👤</div>
+              <div class="mt-label">Humano directo</div>
+              <div class="mt-sub">Sin bot, a agente</div>
+            </div>
           </div>
-          <div class="b-in">No, gracias</div>
-          <div style="background:var(--bg-success);border-radius:99px;padding:3px 8px;font-size:9px;color:var(--text-success);font-weight:600;align-self:center">✓ Resuelto sin agente humano</div>
+          <div class="mode-split">
+            <div class="mode-panel highlight">
+              <div class="mode-panel-h"><span class="dot"></span> Ruta activa: Bot primero</div>
+              <div class="mode-conv">
+                <div class="b-in" style="font-size:9px">¿Cuándo llega mi pedido?</div>
+                <div style="align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+                  <div class="ia-label" style="font-size:8px;padding:1px 6px">🤖 IA</div>
+                  <div class="b-ai" style="font-size:9px">Llega hoy entre 14:00–18:00</div>
+                </div>
+                <div class="b-in" style="font-size:9px">Perfecto, gracias</div>
+              </div>
+              <div class="mode-badge bot">✓ Resuelto por IA</div>
+            </div>
+            <div class="mode-panel">
+              <div class="mode-panel-h"><span class="dot human"></span> Ruta alternativa: Humano</div>
+              <div class="mode-conv">
+                <div class="b-in" style="font-size:9px">Necesito cambiar mi dirección</div>
+                <div style="align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+                  <div style="font-size:8px;color:var(--text-ter);font-weight:600">Andrea B.</div>
+                  <div class="b-out" style="font-size:9px">Claro, ¿a qué dirección la cambio?</div>
+                </div>
+              </div>
+              <div class="mode-badge human">👤 Atendido por agente</div>
+            </div>
+          </div>
+          <div class="routing-note">Tú defines la regla por canal, equipo o tipo de consulta</div>
         </div>
       </div>
       <div class="flow-copy">
-        <h3>El bot actúa primero</h3>
-        <p>La IA con IA Generativa intenta resolver la consulta completa. Si no puede, escala al agente correcto con todo el contexto ya preservado — el cliente nunca repite su problema.</p>
+        <h3>Tu decides si actúa primero tu bot o lo gestiona tu humano</h3>
+        <p>No es todo o nada: configuras por canal, equipo o tipo de consulta si la IA intenta resolver primero o el ticket va directo a un agente. Si el bot no puede, escala con todo el contexto — el cliente nunca repite su problema.</p>
       </div>
       <div class="flow-num-big">2</div>
     </div>
@@ -832,7 +907,8 @@ h1 em{font-style:normal;color:var(--accent)}
       </div>
       <div class="agent-view">
         <div class="av-topbar"><div class="av-dot"></div><div class="av-dot"></div><div class="av-dot"></div><span class="av-title">Adereso Desk · Vista agente — Andrea B.</span></div>
-        <div class="av-body">
+        <p class="scroll-hint" style="margin:6px 8px 4px">← Desliza para ver la vista agente →</p>
+        <div class="mock-scroll"><div class="av-body">
           <div class="av-sb">
             <div class="av-si act">👤 Mis tickets <span class="av-si-b">5</span></div>
             <div class="av-si">⚠️ SLA riesgo</div>
@@ -843,7 +919,7 @@ h1 em{font-style:normal;color:var(--accent)}
             <div class="tk"><div class="tk-top"><div class="av av-p" style="width:20px;height:20px;font-size:8px">AM</div><span class="tk-name" style="font-size:10px">Andrea M.</span><span class="ch ch-ig" style="font-size:8px">IG</span></div><div class="tk-prev" style="font-size:9px">Código de descuento no funciona</div><div class="tk-ft"><span class="sla-w" style="font-size:8px">14 min restantes</span></div></div>
             <div class="tk sla-venc"><div class="tk-top"><div class="av av-a" style="width:20px;height:20px;font-size:8px">JP</div><span class="tk-name" style="font-size:10px">Juan P. Lillo</span><span class="ch ch-ig" style="font-size:8px">IG</span></div><div class="tk-prev" style="font-size:9px">Perfecto: si esperas subir pronto...</div><div class="tk-ft"><span class="sla-x" style="font-size:8px">hace 6h · vencido</span></div></div>
           </div>
-        </div>
+        </div></div>
       </div>
     </div>
 
