@@ -15,7 +15,7 @@
   --accent:#4F46E5;--accent-light:#eeedfe;
   --r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#eceae6;color:var(--text);font-size:14px;line-height:1.6}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#eceae6;color:var(--text);font-size:14px;line-height:1.6;overflow-x:hidden}
 .page{max-width:960px;margin:0 auto;padding:28px 16px;display:flex;flex-direction:column;gap:6px}
 
 /* UTILS */
@@ -174,7 +174,7 @@ h1 em{font-style:normal;color:var(--accent)}
    ============================================================ */
 .flow-section{display:flex;flex-direction:column;gap:12px;margin-top:16px}
 .flow-item{display:grid;grid-template-columns:32px 1fr 1fr;gap:16px;align-items:start;padding:16px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-lg)}
-.flow-item.alt{grid-template-columns:1fr 1fr 32px}
+.flow-item.alt,.flow-item.flow-alt{grid-template-columns:1fr 1fr 32px}
 .flow-num-big{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;border:0.5px solid var(--border-med);color:var(--text-sec)}
 .flow-num-big.act{background:var(--accent);color:#fff;border-color:var(--accent)}
 .flow-copy h3{font-size:14px;font-weight:600;margin-bottom:4px}
@@ -307,6 +307,111 @@ h1 em{font-style:normal;color:var(--accent)}
 .cta-block{text-align:center;padding:36px 20px}
 .cta-h{font-size:26px;font-weight:700;letter-spacing:-0.3px;margin-bottom:8px}
 .cta-sub{font-size:13px;color:var(--text-sec);max-width:420px;margin:0 auto 22px;line-height:1.65}
+
+/* LAYOUT HELPERS */
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.footer-bar{display:flex;align-items:center;justify-content:space-between;margin-top:4px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:16px 20px}
+.scroll-hint{display:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:768px){
+  .page{padding:16px 12px;gap:4px}
+  .card{padding:18px 16px}
+  .sl{font-size:9px}
+
+  /* Nav */
+  .nav{flex-wrap:wrap;gap:10px;padding:12px 14px}
+  .nav-logo{font-size:14px}
+  .nav-links{display:none}
+  .nav .btn-p{width:100%;text-align:center;padding:11px 16px}
+
+  /* Hero */
+  h1{font-size:26px;letter-spacing:-0.4px}
+  .hero-sub{font-size:14px;padding:0 4px}
+  .hero-ctas{flex-direction:column;align-items:stretch;padding:0 8px}
+  .hero-ctas .btn-p,.hero-ctas .btn-s{width:100%;text-align:center}
+  .h2{font-size:19px}
+  .cta-h{font-size:22px}
+
+  /* Product frames — scroll horizontal */
+  .scroll-hint{display:block;font-size:10px;color:var(--text-ter);text-align:center;margin-bottom:8px}
+  .pf{overflow:visible}
+  .pf-bar{border-radius:var(--r-lg) var(--r-lg) 0 0}
+  .pf-body{min-width:560px;border-radius:0 0 var(--r-lg) var(--r-lg)}
+  .pf-scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:0 0 var(--r-lg) var(--r-lg);margin:0 -2px}
+  .mini-bandeja{min-width:380px}
+  .fb-product{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .agent-view,.super-view,.admin-view{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .av-body{min-width:320px}
+  .sv-filters{flex-wrap:wrap}
+
+  /* Grids → columna única */
+  .prob-grid{grid-template-columns:1fr;gap:20px}
+  .features-bento{grid-template-columns:1fr;gap:8px}
+  .fb.full{grid-column:auto}
+  .met-grid{grid-template-columns:1fr;gap:8px}
+  .mf-top{grid-template-columns:repeat(3,1fr);gap:4px}
+  .mf-bar-label{width:52px;font-size:8px}
+  .mf-bar-val{width:26px;font-size:8px}
+
+  /* Ticket panel */
+  .ticket-panel-feature{grid-template-columns:1fr;min-height:auto}
+  .tp-chat{border-right:none;border-bottom:0.5px solid var(--border);min-height:120px}
+  .tp-panel{padding:10px}
+
+  /* Distribución */
+  .dist-row{flex-direction:column}
+  .sla-count-row{flex-direction:column}
+
+  /* Flow */
+  .flow-item,.flow-item.alt,.flow-item.flow-alt{
+    grid-template-columns:32px 1fr !important;
+    gap:12px;padding:14px
+  }
+  .flow-item .flow-product,.flow-item.alt .flow-product,.flow-item.flow-alt .flow-product{
+    grid-column:1/-1;order:3
+  }
+  .flow-item .flow-num-big,.flow-item.alt .flow-num-big,.flow-item.flow-alt .flow-num-big{
+    grid-column:1;grid-row:1;order:1
+  }
+  .flow-item .flow-copy,.flow-item.alt .flow-copy,.flow-item.flow-alt .flow-copy{
+    grid-column:2;grid-row:1;order:2
+  }
+  .nt-fields{grid-template-columns:1fr}
+  .close-stats{grid-template-columns:1fr 1fr}
+
+  /* Roles */
+  .role-row,.role-row.agent-layout,.role-row.super-layout,.role-row.admin-layout{
+    grid-template-columns:1fr !important;gap:16px;padding:16px
+  }
+  .role-row.super-layout .super-view{order:-1}
+
+  /* Footer */
+  .footer-bar{flex-direction:column;gap:8px;text-align:center;padding:14px 16px}
+
+  /* Misc */
+  .ann{font-size:10px;flex-wrap:wrap}
+  .cta-block{padding:28px 12px}
+  .cta-sub{padding:0 8px}
+  .logos-row{gap:5px}
+  .lchip{font-size:11px;padding:4px 10px}
+  .ch-list{gap:5px}
+  .cchip{font-size:11px;padding:4px 10px}
+  .int-row{gap:5px}
+  .ichip{font-size:11px;padding:6px 10px}
+}
+
+@media (max-width:400px){
+  h1{font-size:22px}
+  .hero-sub{font-size:13px}
+  .met-n{font-size:22px}
+  .mf-n{font-size:15px}
+  .sv-stats{grid-template-columns:1fr}
+  .sv-status-cards{grid-template-columns:1fr}
+  .mf-top{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -334,9 +439,10 @@ h1 em{font-style:normal;color:var(--accent)}
     </div>
   </div>
   <div class="ann">📸 Screenshot real — bandeja de columnas (imagen 1 del producto)</div>
+  <p class="scroll-hint">← Desliza para ver la bandeja completa →</p>
   <div class="pf">
     <div class="pf-bar"><div class="pf-dot"></div><div class="pf-dot"></div><div class="pf-dot"></div><span class="pf-title">Adereso Desk · Bandeja de entrada</span></div>
-    <div class="pf-body">
+    <div class="pf-scroll-wrap"><div class="pf-body">
       <div class="pf-sb">
         <div class="pf-si act">📥 Sin asignar <span class="pf-si-badge">12</span></div>
         <div class="pf-si">👤 Mis tickets</div>
@@ -359,7 +465,7 @@ h1 em{font-style:normal;color:var(--accent)}
         <div class="tk sla-venc"><div class="tk-top"><div class="av av-a">MP</div><span class="tk-name">María Pérez</span><span class="ch ch-wa">WA</span></div><div class="tk-prev">Problema con mi despacho</div><div class="tk-ft"><span class="sla-x">hace 4h</span><span class="tk-id">#71102</span></div></div>
         <div class="tk sla-venc"><div class="tk-top"><div class="av av-b">EM</div><span class="tk-name">Empresa Logística</span><span class="ch ch-em">Email</span></div><div class="tk-prev">Sin respuesta desde ayer</div><div class="tk-ft"><span class="sla-x">hace 8h</span><span class="tk-id">#71088</span></div></div>
       </div>
-    </div>
+    </div></div>
   </div>
   <p class="screen-tag">Screenshot 1 — bandeja de columnas</p>
 </div>
@@ -376,7 +482,7 @@ h1 em{font-style:normal;color:var(--accent)}
 <!-- PROBLEMA -->
 <p class="sl" style="margin-top:12px">3 — El problema</p>
 <div class="card">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+  <div class="prob-grid">
     <div>
       <p class="eyebrow">El problema</p>
       <h2 class="h2">Sin Adereso Desk, así se ve tu operación.</h2>
@@ -606,7 +712,7 @@ h1 em{font-style:normal;color:var(--accent)}
     </div>
 
     <!-- Paso 2 -->
-    <div class="flow-item" style="grid-template-columns:1fr 1fr 32px">
+    <div class="flow-item flow-alt">
       <div class="flow-product">
         <div class="bot-conv">
           <div class="bot-header"><div class="bot-dot"></div><span class="bot-name">Bot IA</span><span class="bot-status">respondiendo...</span></div>
@@ -646,7 +752,7 @@ h1 em{font-style:normal;color:var(--accent)}
     </div>
 
     <!-- Paso 4 -->
-    <div class="flow-item" style="grid-template-columns:1fr 1fr 32px">
+    <div class="flow-item flow-alt">
       <div class="flow-product">
         <div class="ann" style="margin:8px 8px 4px;font-size:10px">📸 Screenshot real — ticket abierto + panel lateral</div>
         <div class="ticket-panel-feature">
@@ -859,7 +965,7 @@ h1 em{font-style:normal;color:var(--accent)}
 </div>
 
 <!-- FOOTER -->
-<div style="background:var(--bg);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+<div class="footer-bar">
   <div style="font-size:14px;font-weight:700">adereso<span style="color:var(--accent)">.</span></div>
   <div style="font-size:11px;color:var(--text-ter)">© 2026 Adereso AI · Todos los derechos reservados</div>
 </div>
